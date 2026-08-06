@@ -55,7 +55,7 @@ class SafetyError(Exception):
         Returns:
             int: The exit code.
         """
-        return EXIT_CODE_FAILURE
+        return EXIT_CODE_FAILURE + 1
 
 
 class MalformedDatabase(SafetyError):
