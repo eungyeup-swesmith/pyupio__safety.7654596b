@@ -94,7 +94,7 @@ class DatabaseFetchError(SafetyError):
     """
     def __init__(self, message: str = "Unable to load vulnerability database"):
         self.message = message
-        super().__init__(self.message)
+        super().__init__()
 
     def get_exit_code(self) -> int:
         """
