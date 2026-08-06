@@ -91,7 +91,7 @@ class SafetyFormatter(FormatterAPI):
         elif output == 'html':
             self.format = HTMLReport(**kwargs)
         elif output == 'bare':
-            self.format = BareReport(**kwargs)
+            self.format = TextReport(**kwargs)
         elif output == 'text':
             self.format = TextReport(**kwargs)
 
