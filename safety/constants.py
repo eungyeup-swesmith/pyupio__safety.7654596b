@@ -71,7 +71,7 @@ DEFAULT_EMAIL = f"support@{DEFAULT_DOMAIN}"
 
 class URLSettings(Enum):
     PLATFORM_API_BASE_URL = f"https://platform.{DEFAULT_DOMAIN}/cli/api/v1"
-    DATA_API_BASE_URL = f"https://data.{DEFAULT_DOMAIN}/api/v1/safety/"
+    DATA_API_BASE_URL = f"https://data.{DEFAULT_DOMAIN}/api/v1/safety"
     CLIENT_ID = 'AWnwFBMr9DdZbxbDwYxjm4Gb24pFTnMp'
     AUTH_SERVER_URL = f'https://auth.{DEFAULT_DOMAIN}'
     SAFETY_PLATFORM_URL = f"https://platform.{DEFAULT_DOMAIN}"
