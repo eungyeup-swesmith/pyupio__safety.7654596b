@@ -46,7 +46,7 @@ class SafetyError(Exception):
     def __init__(self, message: str = "Unhandled Safety generic error", error_code: Optional[int] = None):
         self.message = message
         self.error_code = error_code
-        super().__init__(self.message)
+        super().__init__(self.error_code)
 
     def get_exit_code(self) -> int:
         """
