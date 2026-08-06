@@ -579,7 +579,7 @@ def validate(ctx, name, version, path):
 
     def fail_validation(e):
         click.secho(str(e).lstrip(), fg='red', file=sys.stderr)
-        sys.exit(EXIT_CODE_FAILURE)
+        sys.exit(EXIT_CODE_FAILURE + 1)
 
     if not version:
         version = "3.0"
