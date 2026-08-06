@@ -190,7 +190,7 @@ class InvalidCredentialError(DatabaseFetchError):
         self.link = 'https://docs.safetycli.com/safety-docs/support/invalid-api-key-error'
         self.message = message.format(credential=f" '{self.credential}' ", link=self.link) if self.credential else message.format(credential=' ', link=self.link)
         info = f" Reason: {reason}"
-        self.message = self.message + (info if reason else "")
+        self.message = self.message + (info if reason is not None else "")
         super().__init__(self.message)
 
     def get_exit_code(self) -> int:
