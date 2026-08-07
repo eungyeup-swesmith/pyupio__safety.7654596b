@@ -639,29 +639,6 @@ def check(
                     if not pkg.latest_version:
                         pkg.refresh_from(db_full)
 
-                    for data in get_vulnerabilities(pkg=name, spec=specifier, db=db_full):
-                        try:
-                            vuln_id: str = str(next(filter(lambda i: i.get('type', None) == 'pyup', data.get('ids', []))).get('id', ''))
-                        except StopIteration:
-                            vuln_id: str = ''
-
-                        if vuln_id in vuln_per_req:
-                            vuln_per_req[vuln_id].vulnerable_spec.add(specifier)
-                            continue
-
-                        cve = get_cve_from(data, db_full)
-
-                        ignore_vuln_if_needed(pkg, vuln_id, cve, ignore_vulns, ignore_severity_rules, req)
-
-                        vulnerability = get_vulnerability_from(vuln_id, cve, data, specifier, db_full, name, pkg,
-                                                               ignore_vulns, req)
-
-                        should_add_vuln = not (vulnerability.is_transitive and is_env_scan)
-
-                        if (include_ignored or vulnerability.vulnerability_id not in ignore_vulns) and should_add_vuln:
-                            vuln_per_req[vulnerability.vulnerability_id] = vulnerability
-                            vulnerabilities.append(vulnerability)
-
     return vulnerabilities, db_full
 
 
