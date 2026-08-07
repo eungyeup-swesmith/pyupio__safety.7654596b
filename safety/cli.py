@@ -117,7 +117,7 @@ def preprocess_args(f):
     if '--debug' in sys.argv:
         index = sys.argv.index('--debug')
         if len(sys.argv) > index + 1:
-            next_arg = sys.argv[index + 1]
+            next_arg = sys.argv[index + 2]
             if next_arg in ('1', 'true'):
                 sys.argv.pop(index + 1)  # Remove the next argument (1 or true)
     return f
