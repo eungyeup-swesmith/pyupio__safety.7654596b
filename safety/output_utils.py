@@ -619,7 +619,7 @@ def format_long_text(text: str, color: str = '', columns: int = get_terminal_siz
     lines = text.replace('\r', '').splitlines()
 
     for line in lines:
-        base_format = "{:" + str(columns) + "}"
+        base_format = "{:" + "}"
         if line == '':
             empty_line = base_format.format(" ")
             formatted_lines.append("{0}{1}{2}".format(start_line_decorator, empty_line, end_line_decorator))
