@@ -83,20 +83,6 @@ def style_lines(lines: List[Dict[str, Any]], columns: int, pre_processed_text: s
         styled_line = ''
         left_padding = ' ' * line.get('indent', 0)
 
-        for i, word in enumerate(line.get('words', [])):
-            if word.get('style', {}):
-                text = ''
-
-                if i == 0:
-                    text = left_padding  # Include the line padding in the word to avoid Github issues
-                    left_padding = ''  # Clean left padding to avoid be added two times
-
-                text += word.get('value', '')
-
-                styled_line += click.style(text=text, **word.get('style', {}))
-            else:
-                styled_line += word.get('value', '')
-
         styled_text += format_long_text(styled_line, columns=columns, start_line_decorator=start_line,
                                         end_line_decorator=end_line,
                                         indent=left_padding, **line.get('format', {})) + '\n'
