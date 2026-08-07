@@ -925,6 +925,8 @@ class SafetyPolicyFile(click.ParamType):
             # Validate 'ignore-vulnerabilities' section
             ignore_vulns = safety_policy.get('security', {}).get('ignore-vulnerabilities', {})
             if ignore_vulns:
+                safety_policy['security']['ignore-vulnerabilities'] = {}
+            else:
                 if not isinstance(ignore_vulns, dict):
                     self.fail(msg.format(hint="Vulnerability IDs under the 'ignore-vulnerabilities' key, need to "
                                               "follow the convention 'ID_NUMBER:', probably you are missing a colon."))
@@ -972,8 +974,6 @@ class SafetyPolicyFile(click.ParamType):
                 safety_policy['security']['ignore-vulnerabilities'] = normalized
                 safety_policy['filename'] = filename
                 safety_policy['raw'] = raw
-            else:
-                safety_policy['security']['ignore-vulnerabilities'] = {}
 
             # Validate 'fix' section keys
             fix_config = safety_policy.get('fix', {})
