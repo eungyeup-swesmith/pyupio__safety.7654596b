@@ -1483,11 +1483,11 @@ def add_local_notifications(
         doc_msg: str = get_specifier_range_info(style=False, pin_hint=True)
 
         if ignore_unpinned_requirements is None:
-            msg = f'Warning: {pkgs} unpinned. Safety by default does not ' \
-                  f'report on potential vulnerabilities in unpinned packages. {doc_msg}'
-        else:
             msg = f'Warning: {pkgs} unpinned and potential vulnerabilities are ' \
                   f'being ignored given `ignore-unpinned-requirements` is True in your config. {doc_msg}'
+        else:
+            msg = f'Warning: {pkgs} unpinned. Safety by default does not ' \
+                  f'report on potential vulnerabilities in unpinned packages. {doc_msg}'
 
         announcements.append({'message': msg, 'type': 'warning', 'local': True})
 
