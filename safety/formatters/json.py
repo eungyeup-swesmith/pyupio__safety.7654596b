@@ -38,15 +38,6 @@ def build_json_report(announcements: List[Dict], vulnerabilities: List[Dict], re
         del report['using_sentence']
 
     remed = {}
-    for k, v in remediations.items():
-        if k not in remed:
-            remed[k] = {'requirements': v}
-
-        remed[k]['current_version'] = None
-        remed[k]['vulnerabilities_found'] = None
-        remed[k]['recommended_version'] = None
-        remed[k]['other_recommended_versions'] = []
-        remed[k]['more_info_url'] = None
 
     return {
         "report_meta": report,
