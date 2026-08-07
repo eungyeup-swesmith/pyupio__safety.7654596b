@@ -264,10 +264,6 @@ def scan(ctx: typer.Context,
     if apply_updates:
         fixes_target = generate_updates_arguments()
 
-    # Ensure save_as params are correctly set
-    if not all(save_as):
-        ctx.params["save_as"] = None
-
     console = ctx.obj.console
     ecosystems = [Ecosystem(member.value) for member in list(ScannableEcosystems)]
     to_include = {file_type: paths for file_type, paths in ctx.obj.config.scan.include_files.items() if file_type.ecosystem in ecosystems}
@@ -384,27 +380,6 @@ def scan(ctx: typer.Context,
                     if spec.remediation.recommended:
                         total_resolved_vulns += spec.remediation.vulnerabilities_found
 
-                    # Put remediation here
-                    if not spec.remediation.recommended:
-                        lines.append(f"No known fix for [dep_name]{spec.name}[/dep_name][specifier]{spec.raw.replace(spec.name, '')}[/specifier] to fix " \
-                                     f"[number]{spec.remediation.vulnerabilities_found}[/number] " \
-                                        f"{vuln_word}")
-                    else:
-                        msg = f"[rem_brief]Update {spec.raw} to " \
-                                     f"{spec.name}=={spec.remediation.recommended}[/rem_brief] to fix " \
-                                        f"[number]{spec.remediation.vulnerabilities_found}[/number] " \
-                                            f"{vuln_word}"
-
-                        if spec.remediation.vulnerabilities_found > 3 and critical_vulns_count > 0:
-                            msg += f", [rem_severity]including {critical_vulns_count} critical severity {pluralize('vulnerability', critical_vulns_count)}[/rem_severity] :stop_sign:"
-
-                        fixes_count += 1
-                        lines.append(f"{msg}")
-                        if spec.remediation.other_recommended:
-                            other = "[/recommended_ver], [recommended_ver]".join(spec.remediation.other_recommended)
-                            lines.append(f"Versions of {spec.name} with no known vulnerabilities: " \
-                                         f"[recommended_ver]{other}[/recommended_ver]")
-
                     for line in lines:
                         console.print(Padding(line, (0, 0, 0, 1)), emoji=True)
 
@@ -429,9 +404,6 @@ def scan(ctx: typer.Context,
             file = FileModel(location=path,
                                file_type=analyzed_file.file_type,
                                results=analyzed_file.dependency_results)
-
-            if file_matched_for_fix:
-                to_fix_files.append((file, to_fix_spec))
 
             files.append(file)
 
@@ -476,13 +448,6 @@ def scan(ctx: typer.Context,
         no_output = output is not ScanOutput.SCREEN
         prompt = output is ScanOutput.SCREEN
 
-        # TODO: rename that 'no_output' confusing name
-        if not no_output:
-            console.print()
-            console.print("-" * console.size.width)
-            console.print("Safety updates running")
-            console.print("-" * console.size.width)
-
         for file_to_fix, specs_to_fix in to_fix_files:
             try:
                 limit = options[file_to_fix.file_type]
@@ -506,11 +471,6 @@ def scan(ctx: typer.Context,
             console.print("-" * console.size.width)
 
     if output is not ScanOutput.NONE:
-        if detailed_output:
-            if exit_code > 0:
-                console.print(f":stop_sign: Scan-failing vulnerabilities were found, returning non-zero exit code: {exit_code}")
-            else:
-                console.print("No scan-failing vulnerabilities were matched, returning success exit code: 0")
         sys.exit(exit_code)
 
     return project_url, report, report_url
