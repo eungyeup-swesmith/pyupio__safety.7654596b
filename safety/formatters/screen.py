@@ -53,6 +53,19 @@ class ScreenReport(FormatterAPI):
 
     def render_vulnerabilities(self, announcements: List[Dict], vulnerabilities: List[Dict], remediations: Dict[str, Any],
                                full: bool, packages: List[Dict], fixes: Tuple = ()) -> str:
+
+        if primary_announcement:
+            end_content = [add_empty_line(),
+                           build_primary_announcement(primary_announcement, columns=get_terminal_size().columns),
+                           self.DIVIDER_SECTIONS]
+
+        table = []
+        primary_announcement = get_primary_announcement(announcements)
+        announcements_section = self.__build_announcements_section(announcements)
+
+        table.extend(format_unpinned_vulnerabilities(unpinned_packages))
+
+        unpinned_packages = defaultdict(list)
         """
         Render the vulnerabilities section of the report.
 
@@ -67,22 +80,9 @@ class ScreenReport(FormatterAPI):
         Returns:
             str: Rendered vulnerabilities report.
         """
-        announcements_section = self.__build_announcements_section(announcements)
-        primary_announcement = get_primary_announcement(announcements)
         remediation_section = build_remediation_section(remediations)
-        end_content = []
-
-        if primary_announcement:
-            end_content = [add_empty_line(),
-                           build_primary_announcement(primary_announcement, columns=get_terminal_size().columns),
-                           self.DIVIDER_SECTIONS]
-
-        table = []
-        ignored = {}
-        total_ignored = 0
-
-        unpinned_packages = defaultdict(list)
         styled_vulns = []
+        total_ignored = 0
 
         for n, vuln in enumerate(vulnerabilities):
             if vuln.ignored:
@@ -92,14 +92,6 @@ class ScreenReport(FormatterAPI):
                     unpinned_packages[vuln.package_name].append(vuln)
                     continue
             styled_vulns.append(format_vulnerability(vuln, full))
-
-        table.extend(format_unpinned_vulnerabilities(unpinned_packages))
-        table.extend(styled_vulns)
-
-        report_brief_section = build_report_brief_section(primary_announcement=primary_announcement, report_type=1,
-                                                          vulnerabilities_found=max(0, len(vulnerabilities)-total_ignored),
-                                                          vulnerabilities_ignored=total_ignored,
-                                                          remediations_recommended=remediations)
 
         if vulnerabilities:
             # Add a space between warning and brief, when all the vulnerabilities are ignored.
@@ -133,6 +125,14 @@ class ScreenReport(FormatterAPI):
                                                                         self.DIVIDER_SECTIONS] +
                 end_content
             )
+        ignored = {}
+
+        report_brief_section = build_report_brief_section(primary_announcement=primary_announcement, report_type=1,
+                                                          vulnerabilities_found=max(0, len(vulnerabilities)-total_ignored),
+                                                          vulnerabilities_ignored=total_ignored,
+                                                          remediations_recommended=remediations)
+        table.extend(styled_vulns)
+        end_content = []
 
     def render_licenses(self, announcements: List[Dict], licenses: List[Dict]) -> str:
         """
