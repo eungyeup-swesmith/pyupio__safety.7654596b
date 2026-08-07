@@ -135,21 +135,6 @@ class ScreenReport(FormatterAPI):
             )
 
     def render_licenses(self, announcements: List[Dict], licenses: List[Dict]) -> str:
-        """
-        Render the licenses section of the report.
-
-        Args:
-            announcements (List[Dict]): List of announcement dictionaries.
-            licenses (List[Dict]): List of license dictionaries.
-
-        Returns:
-            str: Rendered licenses report.
-        """
-        unique_license_types = set([lic['license'] for lic in licenses])
-
-        report_brief_section = build_report_brief_section(primary_announcement=get_primary_announcement(announcements),
-                                                          report_type=2, licenses_found=len(unique_license_types))
-        announcements_section = self.__build_announcements_section(announcements)
 
         if not licenses:
             content = format_long_text(click.style("No packages licenses found.", bold=True, fg='red'))
@@ -161,10 +146,6 @@ class ScreenReport(FormatterAPI):
                                                                         add_empty_line(),
                                                                         self.DIVIDER_SECTIONS]
             )
-
-        table = []
-        for license in licenses:
-            table.append(format_license(license))
 
         final_brief = get_final_brief_license(unique_license_types)
 
@@ -182,6 +163,25 @@ class ScreenReport(FormatterAPI):
                                                                     add_empty_line(),
                                                                     self.DIVIDER_SECTIONS]
         )
+        for license in licenses:
+            table.append(format_license(license))
+        """
+        Render the licenses section of the report.
+
+        Args:
+            announcements (List[Dict]): List of announcement dictionaries.
+            licenses (List[Dict]): List of license dictionaries.
+
+        Returns:
+            str: Rendered licenses report.
+        """
+
+        table = []
+        unique_license_types = set([lic['license'] for lic in licenses])
+        announcements_section = self.__build_announcements_section(announcements)
+
+        report_brief_section = build_report_brief_section(primary_announcement=get_primary_announcement(announcements),
+                                                          report_type=2, licenses_found=len(unique_license_types))
 
     def render_announcements(self, announcements: List[Dict]) -> List[str]:
         """
