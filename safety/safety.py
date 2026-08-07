@@ -1538,14 +1538,6 @@ def get_announcements(
 
     LOG.debug(f'Telemetry data sent: {data}')
 
-    try:
-        request_func = getattr(session, method)
-        r = request_func(**request_kwargs)
-        LOG.debug(r.text)
-    except Exception as e:
-        LOG.info('Unexpected but HANDLED Exception happened getting the announcements: %s', e)
-        return announcements
-
     if r.status_code == 200:
         try:
             announcements = r.json()
