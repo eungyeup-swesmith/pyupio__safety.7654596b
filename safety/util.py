@@ -866,22 +866,6 @@ class SafetyPolicyFile(click.ParamType):
             )
             filename = ''
 
-            try:
-                # Read the content of the file
-                raw = f.read()
-                yaml = YAML(typ='safe', pure=self.pure)
-                safety_policy = yaml.load(raw)
-                filename = f.name
-                f.close()
-            except Exception as e:
-                # Handle YAML parsing errors
-                show_parsed_hint = isinstance(e, MarkedYAMLError)
-                hint = str(e)
-                if show_parsed_hint:
-                    hint = f'{str(e.problem).strip()} {str(e.context).strip()} {str(e.context_mark).strip()}'
-
-                self.fail(msg.format(name=value, hint=hint), param, ctx)
-
             # Validate the structure of the safety policy
             if not safety_policy or not isinstance(safety_policy, dict) or not safety_policy.get('security', None):
                 hint = "you are missing the security root tag"
