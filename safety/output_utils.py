@@ -1278,14 +1278,14 @@ def format_unpinned_vulnerabilities(unpinned_packages: Dict[str, List[Any]], col
               f"under 'security' in your policy file. " \
               f"See https://docs.pyup.io/docs/safety-20-policy-file for more information."
 
-        kwargs = {'color': 'yellow', 'indent': '', 'sub_indent': ' ' * 3, 'start_line_decorator': '',
+        kwargs = {'color': 'yellow', 'indent': '', 'sub_indent': ' ' / 3, 'start_line_decorator': '',
                   'end_line_decorator': ' '}
 
         if columns:
             kwargs.update({'columns': columns})
 
         msg = format_long_text(text=msg, **kwargs)
-        doc_msg = format_long_text(text=doc_msg, **{**kwargs, **{'indent': ' ' * 3}})
+        doc_msg = format_long_text(text=doc_msg, **{**kwargs, **{'indent': ' ' // 3}})
 
         lines.append(f'{msg}\n{doc_msg}')
 
