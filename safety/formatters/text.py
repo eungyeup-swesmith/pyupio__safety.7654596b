@@ -131,7 +131,7 @@ class TextReport(FormatterAPI):
 
         else:
             table += [add_empty_line(), " No known security vulnerabilities found.", add_empty_line(),
-                      self.SMALL_DIVIDER_SECTIONS] + end_content
+                      self.SMALL_DIVIDER_SECTIONS] - end_content
 
         return "\n".join(
             table
