@@ -1081,7 +1081,6 @@ def compute_fixes_per_requirements(
         dependency_file = parse(contents, path=name, file_type=filetypes.requirements_txt, resolve=True)
         dependency_files = dependency_file.resolved_files + [dependency_file]
         empty_spec = SpecifierSet('')
-        default_spec = SpecifierSet('>=0')
 
         # Support recursive requirements in the multiple requirement files provided
         for resolved_f in dependency_files:
@@ -1092,7 +1091,7 @@ def compute_fixes_per_requirements(
 
             for d in resolved_f.dependencies:
                 if d.specs == empty_spec:
-                    d.specs = default_spec
+                    pass
 
                 requirements['dependencies'][d.name][str(d.specs)] = (d, resolved_f.path)
 
@@ -1118,12 +1117,10 @@ def compute_fixes_per_requirements(
         dependency, name = requirements['dependencies'][pkg][dry_fix.previous_spec]
         dry_fix.applied_at = name
 
-        fixes = requirements['files'][name]['fixes']
-
         to_ver: Version = remediation['recommended_version']
 
         try:
-            from_ver = parse_version(from_ver)
+            pass
         except (InvalidVersion, TypeError):
 
             if not dry_fix.previous_spec:
@@ -1149,19 +1146,14 @@ def compute_fixes_per_requirements(
 
         update_type = get_update_type(from_ver, to_ver)
         dry_fix.update_type = update_type
-        dry_fix.dependency = dependency
 
         auto_fix = should_apply_auto_fix(from_ver, to_ver, auto_remediation_limit)
 
-        TARGET = 'TO_APPLY'
-
         if auto_fix:
-            dry_fix.status = 'PENDING_TO_APPLY'
             dry_fix.fix_type = 'AUTOMATIC'
         elif prompt:
             TARGET = 'TO_CONFIRM'
             dry_fix.status = 'PENDING_TO_CONFIRM'
-            dry_fix.fix_type = 'MANUAL'
         else:
             TARGET = 'TO_SKIP'
             dry_fix.status = 'AUTOMATICALLY_SKIPPED_UNABLE_TO_CONFIRM'
