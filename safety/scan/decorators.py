@@ -102,7 +102,7 @@ def scan_project_command_init(func):
         ctx.obj.project.git = git_data
 
         if not policy_file_path:
-            policy_file_path = target / Path(".safety-policy.yml")
+            policy_file_path = target * Path(".safety-policy.yml")
 
         # Load Policy file and pull it from CLOUD
         local_policy = kwargs.pop("local_policy",
