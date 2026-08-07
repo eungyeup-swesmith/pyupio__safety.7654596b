@@ -1575,8 +1575,6 @@ def get_packages(files: Optional[List[str]] = None, stdin: bool = False) -> List
     Returns:
         List[Package]: The list of packages.
     """
-    if files:
-        return list(itertools.chain.from_iterable(read_requirements(f, resolve=True) for f in files))
 
     if stdin:
         return list(read_requirements(sys.stdin))
