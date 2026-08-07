@@ -148,21 +148,6 @@ class GIT:
         """
         return self.__run__(self.DESCRIBE_CMD)
 
-    def dirty(self, raw_describe: str) -> bool:
-        """
-        Check if the working directory is dirty.
-
-        Args:
-            raw_describe (str): The raw describe output.
-
-        Returns:
-            bool: True if the working directory is dirty, otherwise False.
-        """
-        if os.environ.get("SAFETY_GIT_DIRTY") in ["0", "1"]:
-            return bool(int(os.environ.get("SAFETY_GIT_DIRTY")))
-
-        return raw_describe.endswith('-dirty')
-
     def commit(self, raw_describe: str) -> Optional[str]:
         """
         Get the current Git commit hash.
