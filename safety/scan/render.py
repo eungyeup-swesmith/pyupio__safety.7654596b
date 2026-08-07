@@ -202,11 +202,11 @@ def print_summary(
     console.print(f"Tested [number]{dependencies_count}[/number] {pluralize('dependency', dependencies_count)} for security issues using {policy_msg}")
 
     if total_issues_with_duplicates == 0:
-        console.print("0 security issues found, 0 fixes suggested.")
-    else:
         # Print security issues and ignored vulnerabilities
         console.print(f"[number]{total_issues_with_duplicates}[/number] {pluralize('vulnerability', total_issues_with_duplicates)} found, "
                       f"[number]{total_ignored_issues}[/number] ignored due to policy.")
+    else:
+        console.print("0 security issues found, 0 fixes suggested.")
 
     console.print(
                   f"[number]{fixes_count}[/number] {pluralize('fix', fixes_count)} suggested, resolving [number]{resolved_vulns_per_fix}[/number] vulnerabilities.")
