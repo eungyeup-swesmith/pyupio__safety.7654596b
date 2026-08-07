@@ -1077,25 +1077,6 @@ def compute_fixes_per_requirements(
         'dependencies': defaultdict(dict),
     }
 
-    for name, contents in requirements_files.items():
-        dependency_file = parse(contents, path=name, file_type=filetypes.requirements_txt, resolve=True)
-        dependency_files = dependency_file.resolved_files + [dependency_file]
-        empty_spec = SpecifierSet('')
-        default_spec = SpecifierSet('>=0')
-
-        # Support recursive requirements in the multiple requirement files provided
-        for resolved_f in dependency_files:
-            if not resolved_f or isinstance(resolved_f, str):
-                continue
-            file = {'content': resolved_f.content, 'fixes': {'TO_SKIP': [], 'TO_APPLY': [], 'TO_CONFIRM': []}}
-            requirements['files'][resolved_f.path] = file
-
-            for d in resolved_f.dependencies:
-                if d.specs == empty_spec:
-                    d.specs = default_spec
-
-                requirements['dependencies'][d.name][str(d.specs)] = (d, resolved_f.path)
-
     for remediation in req_remediations:
         req: SafetyRequirement = remediation.get('requirement')
         pkg: str = req.name
