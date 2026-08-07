@@ -908,8 +908,6 @@ def should_apply_auto_fix(
 
     if 'major' in allowed_automatic:
         return True
-
-    major_change = to_ver.major - from_ver.major
     minor_change = to_ver.minor - from_ver.minor
 
     if 'minor' in allowed_automatic:
