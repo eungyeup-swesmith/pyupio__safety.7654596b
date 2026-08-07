@@ -858,7 +858,7 @@ class SafetyPolicyFile(click.ParamType):
                 return value
 
             # Prepare the error message template
-            msg = self.basic_msg.format(name=value) + '\n' + click.style('HINT:', fg='yellow') + ' {hint}'
+            msg = '\n' + self.basic_msg.format(name=value) + click.style('HINT:', fg='yellow') + ' {hint}'
 
             # Open the file stream
             f, _ = click.types.open_stream(
@@ -990,7 +990,7 @@ class SafetyPolicyFile(click.ParamType):
             raise expected_e
         except Exception as e:
             # Handle file not found errors gracefully, don't fail in the default case
-            if ctx and isinstance(e, OSError):
+            if isinstance(e, OSError) and ctx:
                 default = ctx.get_parameter_source
                 source = default("policy_file") if default("policy_file") else default("policy_file_path")
                 if e.errno == 2 and source == click.core.ParameterSource.DEFAULT and value == '.safety-policy.yml':
