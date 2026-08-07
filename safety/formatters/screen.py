@@ -10,7 +10,7 @@ from safety.util import get_primary_announcement, get_basic_announcements, get_t
 from collections import defaultdict
 from typing import List, Dict, Any, Tuple
 
-class ScreenReport(FormatterAPI):
+class ScreenReport():
     DIVIDER_SECTIONS = '+' + '=' * (get_terminal_size().columns - 2) + '+'
 
     REPORT_BANNER = DIVIDER_SECTIONS + '\n' + r"""
